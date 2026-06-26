@@ -1,0 +1,25 @@
+/* src/styles.scss */
+@import "primeng/resources/themes/lara-light-blue/theme.css";
+@import "primeng/resources/primeng.css";
+@import "primeicons/primeicons.css";
+
+body {
+    background-color: #ffffff;
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 20px;
+}
+
+/* Forzar los encabezados de las tablas a negro con texto blanco */
+.p-datatable .p-datatable-thead > tr > th {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    font-weight: bold;
+    text-align: center;
+    padding: 1rem 0.5rem;
+}
+
+/* Estilo para las filas pares/impares para mayor legibilidad */
+.p-datatable .p-datatable-tbody > tr:nth-child(even) {
+    background-color: #f9f9f9;
+}/* You can add global styles to this file, and also import other style files */

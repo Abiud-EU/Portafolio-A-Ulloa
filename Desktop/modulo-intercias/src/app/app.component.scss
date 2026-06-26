@@ -1,0 +1,63 @@
+/* src/app/app.component.scss */
+
+.layout-container {
+  padding: 1rem;
+}
+
+/* ================== BARRA SUPERIOR ================== */
+.top-bar {
+  display: flex;
+  align-items: flex-end; /* Alinea los botones con la base de los inputs */
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    label {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #333;
+    }
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 0.8rem;
+  }
+}
+
+/* Estilo específico para el botón de consultar negro */
+::ng-deep .custom-black-btn {
+  background-color: #000 !important;
+  border-color: #000 !important;
+  color: #fff !important;
+}
+
+/* ================== CONTENEDOR DE TABLAS ================== */
+.tables-container {
+  display: flex;
+  gap: 2rem;       /* Espacio entre las tablas */
+  align-items: flex-start; /* Para que todas empiecen arriba alineadas */
+  width: 100%;
+}
+
+.table-wrapper {
+  h3 {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: #333;
+  }
+}
+
+/* Proporciones de Flexbox para distribuir el ancho de las columnas */
+.flex-col-3 { flex: 3; } /* Izquierda: Tamaño medio */
+.flex-col-4 { flex: 4; } /* Centro: Más ancha porque tiene más datos */
+.flex-col-2 { flex: 1.5; } /* Derecha: Más delgada */
+
+/* Utilidades adicionales */
+.text-center {
+  text-align: center;
+}

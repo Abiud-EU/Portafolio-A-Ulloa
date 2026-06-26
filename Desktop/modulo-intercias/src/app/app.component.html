@@ -1,0 +1,99 @@
+<div class="layout-container">
+  
+  <div class="top-bar">
+    <div class="filter-group">
+      <label>Empresa*</label>
+      <p-dropdown 
+        [options]="empresas" 
+        [(ngModel)]="selectedEmpresa" 
+        optionLabel="label" 
+        optionValue="value" 
+        placeholder="Selecciona" 
+        [style]="{'width':'300px'}">
+      </p-dropdown>
+    </div>
+    
+    <div class="filter-group">
+      <label>Ejercicio*</label>
+      <p-dropdown 
+        [options]="ejercicios" 
+        [(ngModel)]="selectedEjercicio" 
+        optionLabel="label" 
+        optionValue="value" 
+        placeholder="Selecciona" 
+        [style]="{'width':'100px'}">
+      </p-dropdown>
+    </div>
+
+  <div class="action-buttons">
+      <p-button label="Consultar" styleClass="p-button-secondary p-button-raised custom-black-btn"(click)="consultar()" [disabled]="!selectedEmpresa || !selectedEjercicio"></p-button>
+      <p-button label="Grabar" styleClass="p-button-success p-button-raised"></p-button>
+      <p-button icon="pi pi-file" styleClass="p-button-info p-button-raised"></p-button>
+    
+    </div>
+  </div>
+
+  <div class="tables-container">
+    
+    <div class="table-wrapper flex-col-3">
+      <h3>Empresa origen</h3>
+      <p-table [value]="datosOrigen" [paginator]="true" [rows]="10" [showCurrentPageReport]="true" responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Negocio</th>
+            <th>Cuenta</th>
+            <th>Desc</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-origen>
+          <tr>
+            <td class="text-center">{{origen.negocio}}</td>
+            <td>{{origen.cuenta}}</td>
+            <td>{{origen.desc}}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <div class="table-wrapper flex-col-4">
+      <h3>Empresa intercia</h3>
+      <p-table [value]="datosIntercia" [paginator]="true" [rows]="10" [showCurrentPageReport]="true" responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Intercias</th>
+            <th>Negocio</th>
+            <th>Empresa</th>
+            <th>Cuenta</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-intercia>
+          <tr>
+            <td class="text-center">{{intercia.intercia}}</td>
+            <td class="text-center">{{intercia.negocio}}</td>
+            <td>{{intercia.empresa}}</td>
+            <td>{{intercia.cuenta}}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+    <div class="table-wrapper flex-col-2">
+      <h3>Relación valida</h3>
+      <p-table [value]="datosRelacion" [paginator]="true" [rows]="10" [showCurrentPageReport]="true" responsiveLayout="scroll">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Emp</th>
+            <th>Intercia</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-relacion>
+          <tr>
+            <td class="text-center">{{relacion.emp}}</td>
+            <td class="text-center">{{relacion.intercia}}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+
+  </div>
+</div>
